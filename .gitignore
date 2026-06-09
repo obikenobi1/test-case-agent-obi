@@ -1,0 +1,13 @@
+# Data — keep the folders, ignore their contents
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# OS / editor / Office junk
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+.vscode/
+.idea/
