@@ -4,6 +4,9 @@ input/*
 output/*
 !output/.gitkeep
 
+# Node
+node_modules/
+
 # OS / editor / Office junk
 .DS_Store
 Thumbs.db

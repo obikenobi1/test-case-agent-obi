@@ -22,12 +22,21 @@ SKILL.md (or templates) and re-run.
 
 ## How to use this
 
-1. Run the agent on a PRD.
-2. Open the outputs and score them with the table above.
-3. If something scores low, adjust `.claude/skills/test-cases/SKILL.md` (or the templates),
+You can score a run **two ways** — both use the same table above:
+
+- **By hand (level 1):** open the outputs and fill in the scores yourself.
+- **Let Claude grade it (level 2):** run the `eval-test-cases` skill ("evaluate the test cases
+  for `<prd>`"). It reads this rubric, scores the latest run, and writes a report to
+  `output/<prd>/<prd>__eval__YYYY-MM-DD.md`. This table stays the single source of truth the
+  judge reads, so any edit you make here changes how the judge scores.
+
+Then, either way:
+
+1. If something scores low, adjust `.claude/skills/test-cases/SKILL.md` (or the templates),
    then re-run **the same PRD** and compare. The dated filenames keep both runs.
-4. When you get a great run, copy its PRD + outputs into `evals/golden/` as a baseline to
+2. When you get a great run, copy its PRD + outputs into `evals/golden/` as a baseline to
    compare future changes against.
 
-> This is **level 1 (manual)** evaluation. See `HOW-THE-AGENT-WORKS.md` for levels 2
-> (LLM-as-judge, still no code) and 3 (programmatic harness, needs code).
+> The judge is **level 2 (LLM-as-judge, still no code)**. It can be lenient or wrong, so
+> spot-check borderline scores by hand. See `HOW-THE-AGENT-WORKS.md` for level 3
+> (programmatic harness, needs code).

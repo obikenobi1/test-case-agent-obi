@@ -83,11 +83,13 @@ adopt them in order as your needs grow.
    `evals/rubric.md` (coverage, edge cases, no hallucination, etc.). You are the judge.
    Zero setup; perfect while you only have a few PRDs.
 
-2. **LLM-as-judge (next step — still no code).** Make a *second* skill (e.g.
-   `eval-test-cases`) whose job is: read the PRD + the generated table, score it against the
-   rubric, and list what's missing. Now Claude grades Claude — repeatable and fast, and
-   still just a markdown file. Catch: the judge can be lenient or wrong, so spot-check it
-   against your `evals/golden/` examples.
+2. **LLM-as-judge (this now exists — still no code).** A *second* skill,
+   `eval-test-cases`, does exactly this: it reads the PRD + the generated table and notes,
+   scores them against the rubric, and lists what's missing. Now Claude grades Claude —
+   repeatable and fast, and still just a markdown file. **How to run it:** say "evaluate the
+   test cases for `<prd>`"; it writes a report to `output/<prd>/<prd>__eval__YYYY-MM-DD.md`.
+   Catch: the judge can be lenient or wrong, so spot-check borderline scores against
+   `evals/rubric.md` and your `evals/golden/` examples.
 
 3. **Programmatic eval harness (later — needs code).** A script that loops over many test
    PRDs, runs the agent on each, compares the output to known-good "golden" answers, and
@@ -96,9 +98,10 @@ adopt them in order as your needs grow.
    human reading — whether your edit helped or hurt. That automation is exactly why it needs
    code (the Claude Agent SDK), which is why it's not part of this no-code version yet.
 
-**Recommendation:** stay on level 1 now (you review test cases by hand anyway). Move to
-level 2 when manual scoring gets tedious. Only build level 3 if you start changing the
-SKILL.md often and need to catch regressions across many PRDs.
+**Recommendation:** levels 1 and 2 are both available now — score by hand when you only have
+a run or two, and reach for the `eval-test-cases` skill (level 2) when manual scoring gets
+tedious or you want a fast second opinion. Only build level 3 if you start changing the
+SKILL.md often and need to catch regressions across many PRDs at once.
 
 ---
 
