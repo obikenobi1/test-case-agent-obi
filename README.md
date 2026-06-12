@@ -22,11 +22,23 @@ To process several PRDs over time, just keep adding files to `input/`. Each PRD 
 `output/<name>/` folder, and re-runs are timestamped — **nothing is overwritten and you
 never have to delete files by hand.**
 
+## Scoring a run (optional)
+
+Want a quality check without scoring by hand? After a run exists, say:
+> evaluate the test cases for input/prd1.pdf
+
+Claude reads the PRD and the generated files, scores them against `evals/rubric.md`, and writes
+a report to `output/prd1/prd1__eval__YYYY-MM-DD.md` (a per-criterion score, a total `/14`, a
+verdict, and a list of gaps to fix). An LLM judge can be lenient or wrong, so spot-check
+borderline scores yourself. See `HOW-THE-AGENT-WORKS.md` for the bigger picture (this is
+"level 2" evaluation).
+
 ## What's in this folder
 
 | Path | What it is |
 |---|---|
 | `.claude/skills/test-cases/SKILL.md` | **The agent** — the instructions Claude follows. |
+| `.claude/skills/eval-test-cases/SKILL.md` | **The judge** — scores a generated run against the rubric. |
 | `input/` | Your permanent PRD library (gitignored — kept off git). |
 | `output/<prd>/` | Generated results, one folder per PRD (gitignored). |
 | `templates/` | The test-case column schema and the notes-document structure. |
