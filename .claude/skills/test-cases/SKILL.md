@@ -53,6 +53,9 @@ If you cannot read a template file, say so and use the inlined summary in this s
 - One row per test case. **Cover every requirement** in the PRD — every requirement must
   appear in the **PRD Reference** column of at least one row (this proves coverage).
 - Include more than the happy path: add **Negative**, **Edge**, and **Boundary** cases.
+  Probe the **absent-constraint** gaps from Step 3's sweep too — e.g. a Boundary row for an
+  excessively long password and a Negative row for reusing an already-consumed reset link —
+  labeling the assumed limit (see assumption labeling below) since the PRD leaves it open.
 - Steps must be concrete and ordered; Expected Result must be specific and verifiable.
 - If a test depends on an assumption, label it (e.g. `ASSUMPTION: timeout = 30s`).
 - Write the table with the **xlsx** skill to:
@@ -69,6 +72,19 @@ Follow `templates/notes-template.md` (read in Step 0). Inlined fallback — the 
   Problem types: *Ambiguity*, *Contradiction*, *Missing information*,
   *False/inconsistent logic*. For each issue: cite/quote the PRD location, explain *why*
   it's a problem, and write a specific clarifying question.
+  - **Catch contradictions AND silent gaps.** Two passes:
+    1. *Contradictions / false logic* — find requirements that conflict with each other or
+       with an acceptance-criteria example (e.g. a min-length rule vs. an example that
+       violates it, "lock the account" vs. "never lock out").
+    2. *Absent-constraint sweep* — a missing limit is as much a defect as a wrong one.
+       For **every** limit, value, flow, or resource the PRD mentions, ask whether the PRD
+       states each of these — if not, raise a *Missing information* issue:
+       - a **maximum** (not just a minimum) — e.g. max password/field length;
+       - a **rate limit / throttle** on every user-triggered action (login, reset request, …);
+       - **single-use vs. reusable** for any token, link, or code, and what invalidates it;
+       - a **timeout / duration / expiry** (session, "remember me", lock, link), and its default;
+       - an **unlock / recovery mechanism** for any lock or block;
+       - the precise behavior on the **unknown / not-found** path (e.g. unregistered email).
   **If you found NO issues, say so in one explicit sentence** — do not leave it empty and
   do not invent issues.
 - **Section B — Recommendations.** A short bulleted list of practical suggestions.

@@ -1,0 +1,125 @@
+PRODUCT REQUIREMENTS DOCUMENT
+Feature: Login Page (with Forgot Password & Password Validation)
+Author: Product Team
+Version: 1.0
+Status: Draft
+
+================================================================
+1. OVERVIEW / PURPOSE
+================================================================
+
+This document defines the requirements for the web Login Page of the
+application. The page lets a registered user sign in with their email
+address and password. From the same page, a user who has forgotten their
+password can request a reset link by email and set a new password.
+
+The feature includes three areas:
+  - Login (email + password authentication)
+  - Forgot Password (request a reset link, set a new password)
+  - Password Validation (rules applied when a user sets or resets a password)
+
+Goals:
+  - Let registered users sign in quickly and securely.
+  - Let users recover access when they forget their password.
+  - Enforce password rules to keep accounts secure.
+
+Out of scope: social/SSO login (Google, Apple), two-factor authentication,
+and new-user self-registration. These may be added in a later release.
+
+
+================================================================
+2. FUNCTIONAL REQUIREMENTS
+================================================================
+
+--- 2.1 Login Form ---
+REQ-2.1.1  The login page displays an Email field, a Password field, a
+           "Log In" button, and a "Forgot password?" link.
+REQ-2.1.2  The Email field accepts a standard email address. The Password
+           field masks input (shows dots/asterisks) by default.
+REQ-2.1.3  A "Show password" toggle reveals the password text while pressed
+           or while the toggle is on.
+REQ-2.1.4  The "Log In" button is disabled until both the Email and Password
+           fields are non-empty.
+REQ-2.1.5  The Email field is required and must be a syntactically valid
+           email address; otherwise an inline message "Enter a valid email
+           address" is shown and login is not attempted.
+
+--- 2.2 Successful Login ---
+REQ-2.2.1  When the email and password match an active account, the user is
+           authenticated and redirected to the Dashboard page.
+REQ-2.2.2  On successful login the system creates a user session.
+REQ-2.2.3  A "Remember me" checkbox is shown next to the Log In button so the
+           user can stay signed in on this device.
+
+--- 2.3 Failed Login & Account Lockout ---
+REQ-2.3.1  If the password is incorrect for a known email, login fails and an
+           error message is shown.
+REQ-2.3.2  If the email is not registered, the page shows the message
+           "Email not registered" so the user knows to sign up.
+REQ-2.3.3  After 5 consecutive failed login attempts on an account, the
+           account is locked and further login attempts are rejected until
+           the account is unlocked.
+REQ-2.3.4  A locked account shows the message "Your account is locked."
+
+--- 2.4 Forgot Password Request ---
+REQ-2.4.1  Clicking "Forgot password?" opens a page where the user enters
+           their email address and clicks "Send reset link".
+REQ-2.4.2  The system emails a password-reset link to the address entered.
+REQ-2.4.3  The reset link is valid for 24 hours after it is sent.
+REQ-2.4.4  After submitting, the user sees a confirmation message:
+           "If an account exists, a reset link has been sent."
+
+--- 2.5 Reset Password Page ---
+REQ-2.5.1  Opening a valid reset link shows a page with a "New password"
+           field and a "Confirm new password" field.
+REQ-2.5.2  The two password fields must match; if they differ, the message
+           "Passwords do not match" is shown and the reset is not saved.
+REQ-2.5.3  The reset link expires 30 minutes after it is sent; opening it
+           after that shows "This reset link has expired."
+REQ-2.5.4  After a successful reset, the user is redirected to the login page
+           with a message "Your password has been updated."
+
+--- 2.6 Password Validation Rules ---
+REQ-2.6.1  A password must be at least 8 characters long.
+REQ-2.6.2  A password must contain at least one uppercase letter, at least
+           one lowercase letter, at least one number, and at least one
+           special character.
+REQ-2.6.3  Allowed characters for a password are letters and numbers only.
+REQ-2.6.4  Validation runs both in the browser (client-side) and on the
+           server when a password is set or reset.
+REQ-2.6.5  When a password fails validation, the specific unmet rule(s) are
+           shown to the user.
+
+
+================================================================
+3. NON-FUNCTIONAL / SECURITY REQUIREMENTS
+================================================================
+
+REQ-3.1  For security, login failures must show a single generic message,
+         "Invalid email or password," regardless of whether the email exists,
+         so attackers cannot tell which emails are registered.
+REQ-3.2  Users are never locked out of their accounts; repeated failed
+         attempts are only slowed down by rate limiting.
+REQ-3.3  All authentication traffic is served over HTTPS.
+REQ-3.4  Passwords are stored hashed and salted; they are never logged in
+         plain text.
+REQ-3.5  The login page should load within 2 seconds on a typical broadband
+         connection.
+
+
+================================================================
+4. ACCEPTANCE CRITERIA (EXAMPLES)
+================================================================
+
+AC-1  Given a registered active user enters a correct email and password,
+      when they click "Log In", then they land on the Dashboard.
+
+AC-2  Given a user enters the password "Pass12" in the reset form and it
+      meets all the rules, when they submit, then the password is accepted
+      and saved.
+
+AC-3  Given a user requests a reset link and opens it, when the link is still
+      valid, then they can set a new password.
+
+AC-4  Given a user enters an incorrect password, when they click "Log In",
+      then an error message is displayed and they remain on the login page.
